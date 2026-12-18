@@ -46,7 +46,7 @@ input:focus{outline:2px solid #fdba74;border-color:#fb923c}
     <div class="row"><input id="email" type="email" placeholder="you@gmail.com"><button class="btn alt" id="send">ส่งรหัสยืนยัน</button></div>
     <div id="codebox" class="hide">
       <label>รหัส 6 หลักจากอีเมล (ไม่เจอดูในสแปม)</label>
-      <div class="row"><input id="code" inputmode="numeric" maxlength="6" placeholder="000000"><button class="btn alt" id="check">ยืนยันรหัส</button></div>
+      <div class="row"><input id="code" inputmode="numeric" maxlength="6" placeholder="000000"></div>
     </div>
     <p id="verified" class="ok hide">✓ ยืนยันอีเมลแล้ว</p>
     <div class="terms">
@@ -127,9 +127,9 @@ function renderPlans() {
   $('plans').innerHTML = Object.values(cfg.plans).map((p) => `<div class="card plan ${plan === p.id ? 'on' : ''} ${p.recommended ? 'rec' : ''}" data-id="${p.id}">${p.recommended ? '<span class="tag">⭐ แนะนำ</span>' : ''}<h3>${p.name}</h3>${(planCounts[p.id] || 0) >= Math.max(minShow, 1) ? `<div class="mut" style="margin-bottom:6px">👥 ใช้งานอยู่ ${planCounts[p.id]} คน</div>` : ''}${p.seatLimit > 0 ? (() => { const left = Math.max(0, p.seatLimit - (planCounts[p.id] || 0)); return left > 0 ? `<div style="margin-bottom:6px;font-size:13px;font-weight:600;color:${left <= Math.ceil(p.seatLimit * 0.2) ? '#b91c1c' : '#047857'}">🎟️ เหลือ ${left} สิทธิ์ จาก ${p.seatLimit}</div>` : '<div style="margin-bottom:6px;font-size:13px;font-weight:700;color:#b91c1c">🎟️ สิทธิ์เต็มแล้ว</div>'; })() : ''}<div class="price">${baht(p.price)} <small>/ ${p.days} วัน</small></div><ul>${p.features.map((f) => `<li>${f}</li>`).join('')}</ul></div>`).join('');
   document.querySelectorAll('.plan').forEach((el) => el.onclick = () => { const pp = cfg.plans[el.dataset.id]; if (pp && pp.seatLimit > 0 && pp.seatLimit - (planCounts[pp.id] || 0) <= 0) return alert('แพ็กเกจนี้สิทธิ์เต็มแล้ว กรุณาเลือกแพ็กเกจอื่น'); plan = el.dataset.id; $('to2').disabled = false; renderPlans(); });
 }
-const ready = () => { $('to3').disabled = !(plan && $('name').value.trim() && phoneOk($('phone').value) && token && $('agree').checked); };
+const ready = () => { $('to3').disabled = !(plan && $('name').value.trim() && phoneOk($('phone').value) && (token || /^\d{6}$/.test($('code').value.trim())) && $('agree').checked); };
 $('agree').addEventListener('change', () => ready());
-['name', 'phone'].forEach((i) => $(i).addEventListener('input', ready));
+['name', 'phone', 'code'].forEach((i) => $(i).addEventListener('input', ready));
 $('email').addEventListener('input', () => { token = ''; $('verified').classList.add('hide'); ready(); });
 $('to2').onclick = () => { fail(); show(2); };
 $('back1').onclick = () => show(1);
@@ -141,14 +141,12 @@ $('send').onclick = async () => {
   catch (e) { fail(e.message); $('send').textContent = 'ส่งรหัสยืนยัน'; }
   $('send').disabled = false;
 };
-$('check').onclick = async () => {
-  fail(); busy($('check'), true);
-  try { const j = await call({ action: 'verifyCode', email: $('email').value.trim().toLowerCase(), code: $('code').value.trim() }); token = j.token; $('verified').classList.remove('hide'); $('codebox').classList.add('hide'); ready(); }
-  catch (e) { fail(e.message); }
-  $('check').disabled = false;
-};
 $('to3').onclick = async () => {
   fail(); busy($('to3'), true, 'กำลังสมัคร…');
+  if (!token) { // กรอกรหัสจากอีเมลแล้วกดปุ่มเดียวนี้ได้เลย: ตรวจรหัสก่อน แล้วบันทึกการสมัครต่อทันที
+    try { const v = await call({ action: 'verifyCode', email: $('email').value.trim().toLowerCase(), code: $('code').value.trim() }); token = v.token; $('verified').classList.remove('hide'); $('codebox').classList.add('hide'); }
+    catch (e) { fail(e.message); $('to3').textContent = (cfg.trialDays || 0) > 0 ? 'เริ่มทดลองใช้ฟรี' : 'สมัครและไปชำระเงิน'; ready(); return; }
+  }
   const p = cfg.plans[plan];
   const id = String(10000000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 90000000)); // ตัวเลข 8 หลัก (สคริปต์จะออกรหัสใหม่ให้ถ้าซ้ำ)
   sub = { id, name: $('name').value.trim(), contact: phoneOk($('phone').value), email: $('email').value.trim().toLowerCase(), planId: p.id, planName: p.name, price: p.price };
