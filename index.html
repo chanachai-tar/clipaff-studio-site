@@ -23,7 +23,7 @@ input:focus{outline:2px solid #fdba74;border-color:#fb923c}
 .steps{display:flex;gap:6px;font-size:12px;color:#94a3b8;margin:0 0 18px}.steps span{padding:4px 10px;border-radius:99px;background:#f1f5f9}.steps .on{background:#ea580c;color:#fff}
 .err{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:10px 12px;border-radius:10px;font-size:14px;margin:12px 0}
 .ok{color:#047857;font-weight:600}.hide{display:none}.qr{text-align:center}.qr canvas,.qr img{max-width:240px;width:100%}
-.big{font-size:34px;font-weight:700}.mut{color:#64748b;font-size:13px}
+.terms{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px 14px;margin:14px 0 8px;font-size:13px;color:#7c2d12}.terms ol{margin:6px 0 0;padding-left:20px}.terms li{margin:3px 0}.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0 10px;cursor:pointer}.chk input{width:auto}.big{font-size:34px;font-weight:700}.mut{color:#64748b;font-size:13px}
 </style>
 </head>
 <body>
@@ -49,6 +49,16 @@ input:focus{outline:2px solid #fdba74;border-color:#fb923c}
       <div class="row"><input id="code" inputmode="numeric" maxlength="6" placeholder="000000"><button class="btn alt" id="check">ยืนยันรหัส</button></div>
     </div>
     <p id="verified" class="ok hide">✓ ยืนยันอีเมลแล้ว</p>
+    <div class="terms">
+      <b>ข้อกำหนดการใช้งาน (กรุณาอ่านก่อนสมัคร)</b>
+      <ol>
+        <li><b>ไม่คืนเงินทุกกรณี</b> ไม่ว่าจะเปลี่ยนใจ ใช้งานไม่ได้ตามที่คาดหวัง หรือยกเลิกกลางรอบ</li>
+        <li><b>ไม่รับผิดชอบหากบัญชีหรือเพจถูกแบน ระงับ จำกัดการเข้าถึง หรือถูกลงโทษใดๆ</b> จาก Facebook, TikTok, YouTube, Shopee หรือแพลตฟอร์มอื่น ผู้ใช้ใช้งานด้วยความเสี่ยงของตนเองและต้องปฏิบัติตามกฎของแต่ละแพลตฟอร์ม</li>
+        <li>ทดลองใช้ฟรีได้ <b>ครั้งเดียวต่อเบอร์โทร/อีเมล</b> ลบบัญชีแล้วสมัครใหม่จะไม่ได้ทดลองใช้ฟรีอีก</li>
+        <li>ลูกค้าลบบัญชีของตนเองได้ในโปรแกรม โดยไม่มีการคืนเงิน</li>
+      </ol>
+    </div>
+    <label class="chk"><input type="checkbox" id="agree"> ฉันอ่านและยอมรับข้อกำหนดทั้งหมดข้างต้น</label>
     <p class="row"><button class="btn ghost" id="back1">ย้อนกลับ</button><button class="btn" id="to3" disabled>สมัครและไปชำระเงิน</button></p>
   </section>
 
@@ -116,7 +126,8 @@ function renderPlans() {
   $('plans').innerHTML = Object.values(cfg.plans).map((p) => `<div class="card plan ${plan === p.id ? 'on' : ''} ${p.recommended ? 'rec' : ''}" data-id="${p.id}">${p.recommended ? '<span class="tag">⭐ แนะนำ</span>' : ''}<h3>${p.name}</h3>${(planCounts[p.id] || 0) >= minShow ? `<div class="mut" style="margin-bottom:6px">👥 มีผู้ใช้งานอยู่ ${planCounts[p.id]} คน</div>` : ''}<div class="price">${baht(p.price)} <small>/ ${p.days} วัน</small></div><ul>${p.features.map((f) => `<li>${f}</li>`).join('')}</ul></div>`).join('');
   document.querySelectorAll('.plan').forEach((el) => el.onclick = () => { plan = el.dataset.id; $('to2').disabled = false; renderPlans(); });
 }
-const ready = () => { $('to3').disabled = !(plan && $('name').value.trim() && phoneOk($('phone').value) && token); };
+const ready = () => { $('to3').disabled = !(plan && $('name').value.trim() && phoneOk($('phone').value) && token && $('agree').checked); };
+$('agree').addEventListener('change', () => ready());
 ['name', 'phone'].forEach((i) => $(i).addEventListener('input', ready));
 $('email').addEventListener('input', () => { token = ''; $('verified').classList.add('hide'); ready(); });
 $('to2').onclick = () => { fail(); show(2); };
@@ -144,6 +155,7 @@ $('to3').onclick = async () => {
     const j = await call({ action: 'create', emailToken: token, requireEmail: true, trial: (cfg.trialDays || 0) > 0, sub });
     localStorage.setItem('clipaff_sub', JSON.stringify(sub));
     if (j.trial) return showTrial(j.sub && j.sub.expiresAt);
+    if ((cfg.trialDays || 0) > 0) alert('เบอร์โทรหรืออีเมลนี้เคยใช้สิทธิ์ทดลองฟรีแล้ว (รวมถึงบัญชีที่ลบไป) กรุณาชำระเงินตามแพ็กเกจเพื่อใช้งาน');
     showPay();
   }
   catch (e) { fail(e.message); }
