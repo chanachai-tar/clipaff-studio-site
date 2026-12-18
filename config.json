@@ -4,7 +4,7 @@
     "starter": {
       "id": "starter",
       "name": "เริ่มต้น",
-      "price": 299,
+      "price": 198,
       "days": 30,
       "features": [
         "ทำและโพสต์คลิปรีวิวอัตโนมัติ สูงสุด 30 คลิป/วัน",
@@ -55,5 +55,6 @@
     "bankNote": ""
   },
   "downloadUrl": "",
-  "contact": ""
+  "contact": "",
+  "trialDays": 3
 }

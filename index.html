@@ -34,6 +34,7 @@ input:focus{outline:2px solid #fdba74;border-color:#fb923c}
   <div id="err" class="err hide"></div>
 
   <section id="s1">
+    <div id="trialBanner" class="hide" style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:12px 14px;border-radius:12px;font-weight:600;margin-bottom:14px"></div>
     <div class="grid" id="plans"></div>
     <p><button class="btn" id="to2" disabled>ถัดไป</button></p>
   </section>
@@ -125,10 +126,22 @@ $('to3').onclick = async () => {
   const p = cfg.plans[plan];
   const id = 's_' + Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => (b % 36).toString(36)).join('');
   sub = { id, name: $('name').value.trim(), contact: phoneOk($('phone').value), email: $('email').value.trim().toLowerCase(), planId: p.id, planName: p.name, price: p.price };
-  try { await call({ action: 'create', emailToken: token, requireEmail: true, sub }); localStorage.setItem('clipaff_sub', JSON.stringify(sub)); showPay(); }
+  try {
+    const j = await call({ action: 'create', emailToken: token, requireEmail: true, trial: (cfg.trialDays || 0) > 0, sub });
+    localStorage.setItem('clipaff_sub', JSON.stringify(sub));
+    if (j.trial) return showTrial(j.sub && j.sub.expiresAt);
+    showPay();
+  }
   catch (e) { fail(e.message); }
-  $('to3').textContent = 'สมัครและไปชำระเงิน'; ready();
+  $('to3').textContent = (cfg.trialDays || 0) > 0 ? 'เริ่มทดลองใช้ฟรี' : 'สมัครและไปชำระเงิน'; ready();
 };
+function showTrial(until) {
+  $('s4').querySelector('h2').textContent = 'เริ่มทดลองใช้ฟรีแล้ว 🎉';
+  $('s4').querySelector('p').innerHTML = 'รหัสสมาชิกของคุณ <b>' + sub.id + '</b> ใช้ฟรีได้ถึง <b>' + (until ? new Date(until).toLocaleString('th-TH', { dateStyle: 'long', timeStyle: 'short' }) : '') + '</b> หมดแล้วสมัครต่อ 1 เดือนได้ในโปรแกรม';
+  $('myid') && ($('myid').textContent = sub.id);
+  $('dl').innerHTML = cfg.downloadUrl ? `<a class="btn" href="${cfg.downloadUrl}">ดาวน์โหลดโปรแกรม</a>` : '<span class="mut">ลิงก์ดาวน์โหลดจะส่งให้ทางอีเมล</span>';
+  show(4);
+}
 function showPay() {
   const pay = cfg.payment; $('amount').textContent = baht(sub.price);
   $('payee').textContent = pay.payeeName ? 'ชื่อบัญชี ' + pay.payeeName : '';
@@ -153,7 +166,7 @@ $('sendslip').onclick = async () => {
   catch (e) { fail(e.message); $('sendslip').disabled = false; }
   $('sendslip').textContent = 'ส่งสลิปและแจ้งชำระ';
 };
-fetch('config.json', { cache: 'no-store' }).then((r) => r.json()).then((c) => { cfg = c; renderPlans(); if (!c.scriptUrl) fail('ระบบรับสมัครยังไม่พร้อม กรุณาติดต่อแอดมิน'); }).catch(() => fail('โหลดข้อมูลแพ็กเกจไม่สำเร็จ'));
+fetch('config.json', { cache: 'no-store' }).then((r) => r.json()).then((c) => { cfg = c; renderPlans(); if (c.trialDays > 0) { $('trialBanner').textContent = '🎁 สมัครใหม่ ทดลองใช้ฟรี ' + c.trialDays + ' วัน ไม่ต้องชำระเงินก่อน'; $('trialBanner').classList.remove('hide'); $('to3').textContent = 'เริ่มทดลองใช้ฟรี'; } if (!c.scriptUrl) fail('ระบบรับสมัครยังไม่พร้อม กรุณาติดต่อแอดมิน'); }).catch(() => fail('โหลดข้อมูลแพ็กเกจไม่สำเร็จ'));
 </script>
 </body>
 </html>
