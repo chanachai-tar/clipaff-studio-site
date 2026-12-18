@@ -1,9 +1,10 @@
 {
   "scriptUrl": "https://script.google.com/macros/s/AKfycbw-oVygSaEs8cjRIYF23N04U4OMtAVG0d-90GqGH5rLddIQBfqdKy8FBs4hBpAcB20e/exec",
-  "showUsersMin": 10,
+  "showUsersMin": 1,
   "plans": {
     "starter": {
       "id": "starter",
+      "seatLimit": 20,
       "name": "เริ่มต้น",
       "price": 198,
       "days": 30,
@@ -20,6 +21,7 @@
     },
     "pro": {
       "id": "pro",
+      "seatLimit": 30,
       "name": "โปร",
       "price": 590,
       "days": 30,
@@ -37,6 +39,7 @@
     },
     "max": {
       "id": "max",
+      "seatLimit": 50,
       "name": "แม็กซ์",
       "price": 1990,
       "days": 30,
