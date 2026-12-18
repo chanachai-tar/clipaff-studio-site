@@ -13,6 +13,7 @@
         "ทำคลิปทีละคลิป (ไม่มีโหมดชุด)",
         "คอนเทนต์ภาพ + ลิงก์ (มีในแพ็กเกจโปรขึ้นไป)",
         "ส่งออกข้อมูลไม่ได้ (มีในแพ็กเกจโปรและแม็กซ์)",
+        "รายงาน Shopee Mission (มีในแพ็กเกจโปรขึ้นไป)",
         "แปลงลิงก์พร้อม Sub ID ไม่ซ้ำ และแจ้งเตือนผ่าน Telegram",
         "ทีมงานตอบภายใน 48 ชม."
       ]
@@ -28,6 +29,7 @@
         "โหมดชุด แปลงลิงก์และทำคลิปทีละ 10 คลิป",
         "คอนเทนต์ภาพ + ลิงก์ Shopee / Lazada / Thaimart",
         "ส่งออกข้อมูล (ไฟล์ ZIP/JSON/CSV) ใช้ในเครื่องได้",
+        "รายงาน Shopee Mission: คลิก ค่าแอด และโบนัสแยกตาม Sub_id",
         "แปลงลิงก์พร้อม Sub ID ไม่ซ้ำ และแจ้งเตือนผ่าน Telegram",
         "แอดมินตอบเร็ว + จับมือทำจนใช้เป็น"
       ],
@@ -44,6 +46,7 @@
         "โหมดชุด แปลงลิงก์และทำคลิปทีละ 20 คลิป",
         "คอนเทนต์ภาพ + ลิงก์ Shopee / Lazada / Thaimart",
         "ส่งออกข้อมูล (ไฟล์ ZIP/JSON/CSV) ใช้ในเครื่องได้",
+        "รายงาน Shopee Mission: คลิก ค่าแอด และโบนัสแยกตาม Sub_id",
         "แปลงลิงก์พร้อม Sub ID ไม่ซ้ำ และแจ้งเตือนผ่าน Telegram",
         "แอดมินตอบเร็ว + จับมือทำจนใช้เป็น + ตอบก่อนเป็นลำดับแรก + ได้ฟีเจอร์ใหม่ก่อนใคร"
       ]
@@ -56,7 +59,7 @@
     "bankAccount": "",
     "bankNote": ""
   },
-  "downloadUrl": "https://github.com/chanachai-tar/clipaff-studio-site/releases/latest/download/ClipAff-Studio-Setup-1.0.1.exe",
+  "downloadUrl": "https://github.com/chanachai-tar/clipaff-studio-site/releases/latest/download/ClipAff-Studio-Setup-1.0.2.exe",
   "contact": "",
   "trialDays": 3
 }
