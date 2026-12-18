@@ -84,6 +84,7 @@ input:focus{outline:2px solid #fdba74;border-color:#fb923c}
       <li>เปิดโปรแกรม แล้วเข้าสู่ระบบด้วย <b>เบอร์โทร</b> ที่สมัคร + รหัสที่ส่งเข้าอีเมล</li>
     </ol>
     <p id="dl"></p>
+    <p class="row"><a class="btn ghost" href="guide.html" target="_blank" style="text-decoration:none">📖 อ่านคู่มือใช้งาน</a><a class="btn alt hide" id="oc" target="_blank" style="text-decoration:none">💬 เข้ากลุ่ม LINE OpenChat</a></p>
     <div class="card" style="margin-top:14px;background:#fff7ed;border-color:#fed7aa">
       <h3 style="margin:0 0 8px">คู่มือติดตั้ง ClipAff Studio</h3>
       <ol style="line-height:1.9;margin:0;padding-left:20px">
@@ -192,7 +193,7 @@ $('sendslip').onclick = async () => {
   catch (e) { fail(e.message); $('sendslip').disabled = false; }
   $('sendslip').textContent = 'ส่งสลิปและแจ้งชำระ';
 };
-fetch('config.json', { cache: 'no-store' }).then((r) => r.json()).then((c) => { cfg = c; renderPlans(); if (c.scriptUrl) fetch(c.scriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'stats' }), redirect: 'follow' }).then((x) => x.json()).then((j) => { if (j && j.ok && j.counts) { planCounts = j.counts; renderPlans(); } }).catch(() => {}); if (c.trialDays > 0) { $('trialBanner').textContent = '🎁 สมัครใหม่ ทดลองใช้ฟรี ' + c.trialDays + ' วัน ใช้ได้เต็มระบบเท่าแพ็กเกจแม็กซ์ ไม่ต้องชำระเงินก่อน'; $('trialBanner').classList.remove('hide'); $('to3').textContent = 'เริ่มทดลองใช้ฟรี'; } if (!c.scriptUrl) fail('ระบบรับสมัครยังไม่พร้อม กรุณาติดต่อแอดมิน'); }).catch(() => fail('โหลดข้อมูลแพ็กเกจไม่สำเร็จ'));
+fetch('config.json', { cache: 'no-store' }).then((r) => r.json()).then((c) => { cfg = c; if (c.openChatUrl) { $('oc').href = c.openChatUrl; $('oc').classList.remove('hide'); } renderPlans(); if (c.scriptUrl) fetch(c.scriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'stats' }), redirect: 'follow' }).then((x) => x.json()).then((j) => { if (j && j.ok && j.counts) { planCounts = j.counts; renderPlans(); } }).catch(() => {}); if (c.trialDays > 0) { $('trialBanner').textContent = '🎁 สมัครใหม่ ทดลองใช้ฟรี ' + c.trialDays + ' วัน ใช้ได้เต็มระบบเท่าแพ็กเกจแม็กซ์ ไม่ต้องชำระเงินก่อน'; $('trialBanner').classList.remove('hide'); $('to3').textContent = 'เริ่มทดลองใช้ฟรี'; } if (!c.scriptUrl) fail('ระบบรับสมัครยังไม่พร้อม กรุณาติดต่อแอดมิน'); }).catch(() => fail('โหลดข้อมูลแพ็กเกจไม่สำเร็จ'));
 </script>
 </body>
 </html>

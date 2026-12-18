@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือใช้งาน ClipAff Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans","Noto Sans Thai",ui-sans-serif,system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.75}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:28px;margin:0}h1 b{color:#ea580c}.sub{color:#64748b;margin:6px 0 20px}
+h2{font-size:20px;margin:0 0 8px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px 20px;margin:14px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.toc a{font-size:13px;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid #fed7aa;color:#c2410c;text-decoration:none}
+ol,ul{margin:6px 0;padding-left:22px}li{margin:3px 0}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
+.warn{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
+.btn{display:inline-block;padding:10px 18px;border-radius:12px;background:#ea580c;color:#fff;text-decoration:none;font-weight:600}
+code{background:#f1f5f9;padding:1px 6px;border-radius:6px;font-size:13px}
+details{margin:6px 0}summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ClipAff <b>Studio</b> · คู่มือใช้งาน</h1>
+  <p class="sub">อ่านจบใน 5 นาที ก็ใช้งานเองได้ — โปรแกรมทำคลิปรีวิวสินค้า Shopee และโพสต์ให้อัตโนมัติ</p>
+  <div class="toc">
+    <a href="#s1">1 ติดตั้ง</a><a href="#s2">2 สมัคร/เข้าสู่ระบบ</a><a href="#s3">3 ตั้งค่าครั้งแรก</a><a href="#s4">4 ทำคลิปและโพสต์</a><a href="#s5">5 รายงาน Mission</a><a href="#s6">6 แก้ปัญหา</a><a href="#s7">7 ข้อกำหนด</a>
+  </div>
+
+  <div class="card" id="s1">
+    <h2>1. ติดตั้งโปรแกรม</h2>
+    <ol>
+      <li>ใช้คอม Windows 10/11 และติดตั้ง <b>Google Chrome</b> ไว้ก่อน</li>
+      <li>ดาวน์โหลดไฟล์ติดตั้ง <code>ClipAff-Studio-Setup-…exe</code> จากหน้าสมัคร แล้วดับเบิลคลิกเพื่อติดตั้ง</li>
+      <li>ถ้า Windows ขึ้นหน้าจอสีน้ำเงิน <b>"Windows protected your PC"</b> ให้กด <b>More info</b> แล้วกด <b>Run anyway</b> (ขึ้นเพราะโปรแกรมยังไม่ได้ซื้อใบรับรองดิจิทัล ไม่ใช่ไวรัส)</li>
+      <li>ติดตั้งเสร็จ เปิดโปรแกรมจากไอคอนบนหน้าจอ เมื่อมีเวอร์ชันใหม่ โปรแกรมจะแจ้งให้อัปเดตเอง</li>
+    </ol>
+  </div>
+
+  <div class="card" id="s2">
+    <h2>2. สมัครและเข้าสู่ระบบ</h2>
+    <ol>
+      <li>สมัครที่หน้าสมัคร เลือกแพ็กเกจ กรอกชื่อ เบอร์โทร อีเมล ยืนยันรหัส 6 หลักที่ส่งเข้าอีเมล <b>อ่านข้อกำหนดแล้วติ๊กยอมรับ</b></li>
+      <li>สมัครใหม่ <b>ทดลองใช้ฟรี 3 วัน</b> ได้ครบทุกฟีเจอร์ (เทียบเท่าแพ็กเกจแม็กซ์) ไม่ต้องชำระเงินก่อน</li>
+      <li>เปิดโปรแกรม กรอก <b>เบอร์โทร</b> ที่สมัครไว้ ระบบส่งรหัสไปที่อีเมล กรอกรหัสก็เข้าใช้งานได้ (ไม่มีรหัสผ่านให้จำ)</li>
+      <li>เมื่อครบ 3 วัน ให้เลือกแพ็กเกจและชำระเงินในแท็บ "แพ็กเกจ" แล้วแนบสลิป แอดมินตรวจและเปิดให้</li>
+    </ol>
+    <div class="note">ทดลองฟรีได้ <b>ครั้งเดียวต่อเบอร์โทร/อีเมล</b> ถ้าลบบัญชีแล้วสมัครใหม่ จะไม่ได้ทดลองฟรีอีก</div>
+  </div>
+
+  <div class="card" id="s3">
+    <h2>3. ตั้งค่าครั้งแรก (ทำครั้งเดียว)</h2>
+    <p>ไปที่แท็บ <b>ตั้งค่า</b> แล้วทำตามนี้</p>
+    <ol>
+      <li><b>เพจ Facebook:</b> ใส่ชื่อและลิงก์เพจที่จะโพสต์ Reels</li>
+      <li><b>TikTok / YouTube (ถ้าจะโพสต์):</b> ใส่ช่อง TikTok และติ๊กโพสต์ TikTok / YouTube Shorts</li>
+      <li><b>Telegram (ถ้าต้องการแจ้งเตือน):</b> ใส่ข้อมูลห้องตามที่หน้าตั้งค่าบอก</li>
+      <li>กด <b>เริ่มทำทุกอย่างจนเสร็จ</b> ครั้งแรก โปรแกรมจะเปิดหน้าต่าง <b>Chrome ของบอท</b> ให้คุณ <b>ล็อกอินเอง 1 ครั้ง</b> ในแต่ละเว็บที่ใช้: Meta AI, Facebook, TikTok, YouTube, Shopee Affiliate ล็อกอินแล้วบอทจำไว้ ครั้งต่อไปไม่ต้องล็อกอินอีก</li>
+    </ol>
+    <div class="warn">ไม่ต้องบอกรหัสผ่านให้ใครรวมถึงทีมงาน บอทไม่เคยขอและไม่กรอกรหัสผ่านแทนคุณ ถ้าเจอหน้ายืนยันตัวตน (CAPTCHA) ให้คุณกดเอง</div>
+  </div>
+
+  <div class="card" id="s4">
+    <h2>4. ทำคลิปและโพสต์ (3 ขั้นตอน)</h2>
+    <p>แท็บ <b>สตูดิโอ</b> มี 3 ขั้นตอน ไล่จากซ้ายไปขวา</p>
+    <ol>
+      <li><b>ขั้นที่ 1 · เลือกสินค้า:</b> กดเลือกสินค้าจาก "คลังสินค้า" ที่มีรูปให้เลือกเลย ระบบใส่ลิงก์และชื่อให้เอง หรือจะวางลิงก์ Shopee เองก็ได้ ปุ่ม "ดึงสินค้าค่าคอมเยอะ" ดึงสินค้าจาก Shopee เข้าคลังให้</li>
+      <li><b>ขั้นที่ 2 · สร้างคลิป:</b> เลือกช่องที่จะโพสต์ (Facebook Reels / TikTok / YouTube Shorts) แล้วกด <b>เริ่มทำทุกอย่างจนเสร็จ</b> ระบบสร้างคลิปรีวิว 2 ตอน ต่อเป็นคลิปเดียว และโพสต์ให้เองทุกช่องที่เลือก</li>
+      <li><b>ขั้นที่ 3 · แคปชั่น:</b> ปกติไม่ต้องแก้ ระบบใส่แคปชั่นพร้อมลิงก์และแฮชแท็กให้</li>
+    </ol>
+    <div class="note"><b>ระหว่างบอททำงาน อย่าปิดหน้าต่าง Chrome ที่บอทเปิด</b> และอย่าปิดโปรแกรม ถ้าคลิปไม่ตรงสินค้า กดปุ่ม "สินค้าไม่ตรง — ทำใหม่" ในข้อความ Telegram หรือสั่งทำใหม่ในโปรแกรม</div>
+    <p>ลิงก์ในโพสต์แต่ละคลิปมี Sub_id ไม่ซ้ำกัน (R001, R002 …) เพื่อให้ตามได้ว่าคลิปไหนทำยอด และดูในแท็บ <b>รายงาน Shopee Mission</b></p>
+  </div>
+
+  <div class="card" id="s5">
+    <h2>5. รายงาน Shopee Mission (แพ็กเกจโปรขึ้นไป)</h2>
+    <p>ดูคลิก ค่าแอด และโบนัสแยกตาม Sub_id ใช้ "กลุ่ม Sub_id" และ "เลขท้าย" เพื่อกรองเฉพาะกลุ่มคลิปของคุณ ปุ่ม "ล้างตัวกรอง" ใช้กลับมาดูทั้งหมด</p>
+  </div>
+
+  <div class="card" id="s6">
+    <h2>6. แก้ปัญหาเบื้องต้น</h2>
+    <details><summary>Chrome ขึ้น "Restore pages?" หรือมีแท็บเปล่าเยอะ</summary>
+      <p>เกิดเมื่อ Chrome ของบอทถูกปิดไม่เรียบร้อย กดปิดกล่องนั้นได้เลย ไม่มีผลกับการทำงาน อัปเดตเป็นเวอร์ชันล่าสุดจะไม่ขึ้นอีก</p></details>
+    <details><summary>บอทเปิด Chrome ไม่ได้ ("profile is already in use")</summary>
+      <p>ปิดหน้าต่าง Chrome ของบอทที่ค้างอยู่ทั้งหมดก่อน แล้วกดเริ่มใหม่</p></details>
+    <details><summary>โพสต์ TikTok ไม่สำเร็จ</summary>
+      <p>เช็กว่าล็อกอิน TikTok ในหน้าต่างบอทแล้ว ถ้าบอทค้างที่ขั้นเพิ่มตะกร้า บอทจะไม่กดโพสต์และเปิดหน้าค้างไว้ ให้แจ้งทีมงานพร้อมภาพหน้าจอ</p></details>
+    <details><summary>Shopee ขึ้นหน้ายืนยันตัวตน</summary>
+      <p>ทำการยืนยันเองในหน้าต่างบอท บอทไม่แก้ CAPTCHA แทนคุณ แล้วบอทจะทำต่อ</p></details>
+    <details><summary>เข้าสู่ระบบไม่ได้</summary>
+      <p>ใช้เบอร์โทรที่สมัครไว้ รหัสส่งไปที่อีเมลที่สมัคร ตรวจกล่องสแปมด้วย ถ้าบัญชีถูกลบแล้ว จะเข้าไม่ได้ ต้องสมัครใหม่</p></details>
+  </div>
+
+  <div class="card" id="s7">
+    <h2>7. ข้อกำหนดสำคัญ</h2>
+    <ul>
+      <li><b>ไม่คืนเงินทุกกรณี</b></li>
+      <li><b>ไม่รับผิดชอบหากเพจหรือบัญชี</b> Facebook, TikTok, YouTube, Shopee หรือแพลตฟอร์มอื่น <b>ถูกแบน ระงับ หรือถูกลงโทษใดๆ</b> คุณใช้งานด้วยความเสี่ยงของตนเอง และต้องทำตามกฎของแต่ละแพลตฟอร์ม</li>
+      <li>ทดลองฟรีได้ครั้งเดียวต่อเบอร์โทร/อีเมล</li>
+      <li>ลบบัญชีได้เองในโปรแกรม (ปุ่มแดง "ลบบัญชี") โดยไม่คืนเงิน</li>
+    </ul>
+  </div>
+
+  <p style="text-align:center"><a class="btn" href="index.html">กลับไปหน้าสมัคร</a></p>
+</div>
+</body>
+</html>
