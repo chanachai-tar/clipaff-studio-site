@@ -1,5 +1,5 @@
 {
-  "scriptUrl": "https://script.google.com/macros/s/AKfycbxqNM1tvvrjwfZIrpkE952SBSKMwKfb6VnU1fWkCfz3U5MSQwBNUK40q-1Gy04547Z-/exec",
+  "scriptUrl": "https://script.google.com/macros/s/AKfycbx0IY6efVY84-OeqKcr2KP3YQKHX1ZJUcnNVjrXVSD_2LwLJulKbIKdPA7Zpdpyc7Yo/exec",
   "showUsersMin": 1,
   "plans": {
     "starter": {
@@ -62,7 +62,7 @@
     "bankAccount": "",
     "bankNote": ""
   },
-  "downloadUrl": "https://github.com/chanachai-tar/clipaff-studio-site/releases/latest/download/ClipAff-Studio-Setup-1.0.7.exe",
+  "downloadUrl": "https://github.com/chanachai-tar/clipaff-studio-site/releases/latest/download/ClipAff-Studio-Setup-1.0.8.exe",
   "contact": "",
   "openChatUrl": "",
   "trialDays": 3
