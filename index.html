@@ -150,10 +150,11 @@ $('check').onclick = async () => {
 $('to3').onclick = async () => {
   fail(); busy($('to3'), true, 'กำลังสมัคร…');
   const p = cfg.plans[plan];
-  const id = 's_' + Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => (b % 36).toString(36)).join('');
+  const id = String(10000000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 90000000)); // ตัวเลข 8 หลัก (สคริปต์จะออกรหัสใหม่ให้ถ้าซ้ำ)
   sub = { id, name: $('name').value.trim(), contact: phoneOk($('phone').value), email: $('email').value.trim().toLowerCase(), planId: p.id, planName: p.name, price: p.price };
   try {
     const j = await call({ action: 'create', emailToken: token, requireEmail: true, trial: (cfg.trialDays || 0) > 0, sub });
+    if (j.sub && j.sub.id) sub.id = String(j.sub.id);
     localStorage.setItem('clipaff_sub', JSON.stringify(sub));
     if (j.trial) return showTrial(j.sub && j.sub.expiresAt);
     if ((cfg.trialDays || 0) > 0) alert('เบอร์โทรหรืออีเมลนี้เคยใช้สิทธิ์ทดลองฟรีแล้ว (รวมถึงบัญชีที่ลบไป) กรุณาชำระเงินตามแพ็กเกจเพื่อใช้งาน');
