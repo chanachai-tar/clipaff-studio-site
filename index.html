@@ -110,8 +110,10 @@ const crc16 = (s) => { let c = 0xffff; for (const ch of s) { c ^= ch.charCodeAt(
 const tlv = (id, v) => id + String(v.length).padStart(2, '0') + v;
 const ppPayload = (id, amt) => { const d = id.replace(/\D/g, ''); const target = d.length === 10 ? tlv('01', '0066' + d.slice(1)) : tlv('02', d); const body = tlv('00', '01') + tlv('01', '12') + tlv('29', tlv('00', 'A000000677010111') + target) + tlv('53', '764') + tlv('54', Number(amt).toFixed(2)) + tlv('58', 'TH') + '6304'; return body + crc16(body); };
 
+let planCounts = {}; // จำนวนผู้ใช้จริงจาก Google Sheet (แสดงเมื่อถึงเกณฑ์ขั้นต่ำเท่านั้น)
 function renderPlans() {
-  $('plans').innerHTML = Object.values(cfg.plans).map((p) => `<div class="card plan ${plan === p.id ? 'on' : ''} ${p.recommended ? 'rec' : ''}" data-id="${p.id}">${p.recommended ? '<span class="tag">⭐ แนะนำ</span>' : ''}<h3>${p.name}</h3><div class="price">${baht(p.price)} <small>/ ${p.days} วัน</small></div><ul>${p.features.map((f) => `<li>${f}</li>`).join('')}</ul></div>`).join('');
+  const minShow = cfg.showUsersMin || 10;
+  $('plans').innerHTML = Object.values(cfg.plans).map((p) => `<div class="card plan ${plan === p.id ? 'on' : ''} ${p.recommended ? 'rec' : ''}" data-id="${p.id}">${p.recommended ? '<span class="tag">⭐ แนะนำ</span>' : ''}<h3>${p.name}</h3>${(planCounts[p.id] || 0) >= minShow ? `<div class="mut" style="margin-bottom:6px">👥 มีผู้ใช้งานอยู่ ${planCounts[p.id]} คน</div>` : ''}<div class="price">${baht(p.price)} <small>/ ${p.days} วัน</small></div><ul>${p.features.map((f) => `<li>${f}</li>`).join('')}</ul></div>`).join('');
   document.querySelectorAll('.plan').forEach((el) => el.onclick = () => { plan = el.dataset.id; $('to2').disabled = false; renderPlans(); });
 }
 const ready = () => { $('to3').disabled = !(plan && $('name').value.trim() && phoneOk($('phone').value) && token); };
@@ -178,7 +180,7 @@ $('sendslip').onclick = async () => {
   catch (e) { fail(e.message); $('sendslip').disabled = false; }
   $('sendslip').textContent = 'ส่งสลิปและแจ้งชำระ';
 };
-fetch('config.json', { cache: 'no-store' }).then((r) => r.json()).then((c) => { cfg = c; renderPlans(); if (c.trialDays > 0) { $('trialBanner').textContent = '🎁 สมัครใหม่ ทดลองใช้ฟรี ' + c.trialDays + ' วัน ไม่ต้องชำระเงินก่อน'; $('trialBanner').classList.remove('hide'); $('to3').textContent = 'เริ่มทดลองใช้ฟรี'; } if (!c.scriptUrl) fail('ระบบรับสมัครยังไม่พร้อม กรุณาติดต่อแอดมิน'); }).catch(() => fail('โหลดข้อมูลแพ็กเกจไม่สำเร็จ'));
+fetch('config.json', { cache: 'no-store' }).then((r) => r.json()).then((c) => { cfg = c; renderPlans(); if (c.scriptUrl) fetch(c.scriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'stats' }), redirect: 'follow' }).then((x) => x.json()).then((j) => { if (j && j.ok && j.counts) { planCounts = j.counts; renderPlans(); } }).catch(() => {}); if (c.trialDays > 0) { $('trialBanner').textContent = '🎁 สมัครใหม่ ทดลองใช้ฟรี ' + c.trialDays + ' วัน ไม่ต้องชำระเงินก่อน'; $('trialBanner').classList.remove('hide'); $('to3').textContent = 'เริ่มทดลองใช้ฟรี'; } if (!c.scriptUrl) fail('ระบบรับสมัครยังไม่พร้อม กรุณาติดต่อแอดมิน'); }).catch(() => fail('โหลดข้อมูลแพ็กเกจไม่สำเร็จ'));
 </script>
 </body>
 </html>

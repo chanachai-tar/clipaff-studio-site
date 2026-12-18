@@ -1,5 +1,6 @@
 {
   "scriptUrl": "https://script.google.com/macros/s/AKfycbw-oVygSaEs8cjRIYF23N04U4OMtAVG0d-90GqGH5rLddIQBfqdKy8FBs4hBpAcB20e/exec",
+  "showUsersMin": 10,
   "plans": {
     "starter": {
       "id": "starter",
